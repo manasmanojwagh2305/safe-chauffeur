@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Datasets, model checkpoints, and logs
+data/
+checkpoints/
+*.pt
+*.pth
+*.npz
+*.tfevents*
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
