@@ -79,7 +79,7 @@ class SoloPhysicsSandbox(MetaDriveEnv):
     def _apply_tire_friction(self):
         """Scales Bullet wheel friction slip on the ego vehicle."""
         target_slip = self.BASE_BULLET_FRICTION * self.current_friction
-        ego = getattr(self, "agent", getattr(self, "vehicle", None))
+        ego = self.agent
         if ego is None:
             return
         if hasattr(ego, "wheels"):
@@ -103,7 +103,7 @@ class SoloPhysicsSandbox(MetaDriveEnv):
 
     def _get_physics_context(self):
         """Returns ground-truth physical and legal bounds for PINN loss & safety filter."""
-        ego = getattr(self, "agent", getattr(self, "vehicle", None))
+        ego = self.agent
         return {
             "surface_condition": self.current_condition,
             "friction_coeff": self.current_friction,

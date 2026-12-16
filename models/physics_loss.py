@@ -20,7 +20,7 @@ class PhysicsInformedDrivingLoss(nn.Module):
         w_speed: float = 2.0,
         w_friction: float = 2.5,
         w_kinematic: float = 1.5,
-        w_jerk: float = 0.5,
+        w_jerk: float = 1e-3,
     ):
         super().__init__()
         self.dt = dt
